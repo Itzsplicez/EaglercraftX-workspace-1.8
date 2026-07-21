@@ -35,6 +35,7 @@ import net.minecraft.entity.passive.EntityRabbit;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.entity.monster.EntityNull;
 import net.minecraft.entity.passive.EntityWolf;
 
 /**+
@@ -97,5 +98,6 @@ public class EntitySpawnPlacementRegistry {
 		ENTITY_PLACEMENTS.put(EntitySpider.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityWitch.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityZombie.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityNull.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 	}
 }

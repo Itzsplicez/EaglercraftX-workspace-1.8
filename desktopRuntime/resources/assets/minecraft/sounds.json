@@ -2021,5 +2021,140 @@
         "stream": true
       }
     ]
+  },
+  "records.instability": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "records/instability",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song1": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song1",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song2": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song2",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song3": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song3",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song4": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song4",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song5": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song5",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song6": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song6",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song7": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song7",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song8": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song8",
+        "stream": true
+      }
+    ]
+  },
+  "custom.nulljumpscare": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/nulljumpscare",
+        "stream": true
+      }
+    ]
+  },
+  "custom.nullsad": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/nullsad",
+        "stream": true
+      }
+    ]
+  },
+  "custom.nullflee": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/nullflee",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song9": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song9",
+        "stream": true
+      }
+    ]
+  },
+  "custom.heartbeat": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/heartbeat",
+        "stream": false
+      }
+    ]
   }
 }

@@ -47,6 +47,7 @@ public class ServerCommandManager extends CommandHandler implements IAdminComman
 
 	public ServerCommandManager() {
 		this.registerCommand(new CommandTime());
+		this.registerCommand(new CommandEvent());
 		this.registerCommand(new CommandGameMode());
 		this.registerCommand(new CommandDifficulty());
 		this.registerCommand(new CommandDefaultGameMode());

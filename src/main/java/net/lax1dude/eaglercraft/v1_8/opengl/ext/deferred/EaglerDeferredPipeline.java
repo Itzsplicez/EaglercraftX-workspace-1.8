@@ -89,6 +89,8 @@ import java.util.List;
  */
 public class EaglerDeferredPipeline {
 
+
+
 	public static final Logger logger = LogManager.getLogger("EaglerDeferredPipeline");
 
 	public static final byte[] ditherPattern = new byte[] { (byte) 12, (byte) 139, (byte) 44, (byte) 171, (byte) 4,

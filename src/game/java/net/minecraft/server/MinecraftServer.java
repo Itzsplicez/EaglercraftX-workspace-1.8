@@ -22,6 +22,7 @@ import net.minecraft.command.ICommandManager;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.ServerCommandManager;
 import net.minecraft.crash.CrashReport;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.play.server.S03PacketTimeUpdate;
@@ -48,6 +49,11 @@ import net.minecraft.world.storage.ISaveHandler;
 import net.minecraft.world.storage.WorldInfo;
 import net.lax1dude.eaglercraft.v1_8.log4j.LogManager;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
+import java.util.Random;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.MathHelper;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -70,6 +76,20 @@ import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
  * 
  */
 public abstract class MinecraftServer implements Runnable, ICommandSender, IThreadListener {
+public static java.util.HashSet<String> processedChunksTracker;
+private static final String[] FAKE_PLAYERS = {
+    "Null",
+    "Circuit"
+};
+
+private static final int[] JOIN_CHANCE = {
+    99, // Null
+    1  // Circuit
+};
+
+private final Set<String> joinedFakePlayers = new HashSet<String>();
+private int fakeJoinTimer = 0;
+private int nullSpawnTimer = 0;
 	private static final Logger logger = LogManager.getLogger();
 	private static MinecraftServer mcServer;
 	/**+
@@ -451,12 +471,13 @@ public abstract class MinecraftServer implements Runnable, ICommandSender, IThre
 	 * Main function called by run() every loop.
 	 */
 	public void tick() {
+		NullSpawnLogic.tick();
 		long i = EagRuntime.nanoTime();
 		++this.tickCounter;
 		if (this.startProfiling) {
 			this.startProfiling = false;
 		}
-
+        FakePlayerEvents.tick();
 		this.updateTimeLightAndEntities();
 
 		boolean loadSpawnChunks = this.worldServers[0].getWorldInfo().getGameRulesInstance()
@@ -520,11 +541,145 @@ public abstract class MinecraftServer implements Runnable, ICommandSender, IThre
 		}
 
 		EaglerIntegratedServerWorker.tick();
-		this.serverConfigManager.onTick();
+for (Object obj : this.getConfigurationManager().func_181057_v()) {
+            EntityPlayerMP player = (EntityPlayerMP) obj;
+            MusicHandler.onPlayerTick(player);
+            EventList.onServerTick(player);
+        }
+        this.serverConfigManager.onTick();
 
-		for (int k = 0; k < this.playersOnline.size(); ++k) {
-			((ITickable) this.playersOnline.get(k)).update();
-		}
+        for (int k = 0; k < this.playersOnline.size(); ++k) {
+            ((ITickable) this.playersOnline.get(k)).update();
+        }
+if (this.worldServerForDimension(0) != null) {
+    net.minecraft.world.gen.ChunkProviderServer provider = (net.minecraft.world.gen.ChunkProviderServer) this.worldServerForDimension(0).getChunkProvider();
+    
+    if (net.minecraft.server.MinecraftServer.processedChunksTracker == null) {
+        net.minecraft.server.MinecraftServer.processedChunksTracker = new java.util.HashSet<String>();
+    }
+    
+    for (Object objChunk : provider.func_152380_a()) {
+        net.minecraft.world.chunk.Chunk chunk = (net.minecraft.world.chunk.Chunk) objChunk;
+        
+        if (chunk.isTerrainPopulated()) {
+            String chunkKey = chunk.xPosition + "," + chunk.zPosition;
+            
+            if (!net.minecraft.server.MinecraftServer.processedChunksTracker.contains(chunkKey)) {
+                boolean isNullOnline = false;
+                
+                for (Object obj : getConfigurationManager().func_181057_v()) {
+                    net.minecraft.entity.player.EntityPlayerMP player = (net.minecraft.entity.player.EntityPlayerMP) obj;
+                    String playerName = player.getName();
+                    if (playerName != null && (playerName.equalsIgnoreCase("Null") || joinedFakePlayers.contains("Null") || joinedFakePlayers.contains("null"))) {
+                        isNullOnline = true;
+                    }
+                }
+                
+                int blockX = chunk.xPosition * 16;
+                int blockZ = chunk.zPosition * 16;
+                
+                if (isNullOnline) {
+                    for (Object obj : getConfigurationManager().func_181057_v()) {
+                        net.minecraft.entity.player.EntityPlayerMP player = (net.minecraft.entity.player.EntityPlayerMP) obj;
+                        player.addChatMessage(new net.minecraft.util.ChatComponentText("STRUCTURE CHECK"));
+                    }
+                }
+                
+                double spawnChance = isNullOnline ? 0.50 : 0.25;
+                
+                if (this.worldServerForDimension(0).rand.nextDouble() < spawnChance) {
+                    int structureChoice = this.worldServerForDimension(0).rand.nextInt(25);
+                    
+                    switch (structureChoice) {
+                        case 0: lamppost.trySpawn(); break;
+                        case 1: woodwall.trySpawn(); break;
+                        case 2: cobble.trySpawn(); break;
+                        case 3: stoneas.trySpawn(); break;
+                        case 4: bedrock.trySpawn(); break;
+                        case 5: crafting.trySpawn(); break;
+                        case 6: house.trySpawn(); break;
+                        case 7: aetherportal.trySpawn(); break;
+                        case 8: sandcube.trySpawn(); break;
+                        case 9: oakpillar.trySpawn(); break;
+                        case 10: netherwell.trySpawn(); break;
+                        case 11: crypt.trySpawn(); break;
+                        case 12: cbroom.trySpawn(); break;
+                        case 13: brickroom.trySpawn(); break;
+                        case 14: cobblepillar.trySpawn(); break;
+                        case 15: Glasspillar.trySpawn(); break;
+                        case 16: SandPillar.trySpawn(); break;
+                        case 17: DirtPillar.trySpawn(); break;
+                        case 18: GiftChestStructure.trySpawn(); break;
+                        case 19: DiamondChestStructure.trySpawn(); break;
+                        case 20: NetherrackFractalStructure.trySpawn(); break;
+                        case 21: DirtCrosses.trySpawn(); break;
+                        case 22: NetherrackSignCross.trySpawn(); break;
+                        case 23: CobblestoneDoubleCross.trySpawn(); break;
+                        case 24: NetherrackCross.trySpawn(); break;
+                    }
+                }
+                net.minecraft.server.MinecraftServer.processedChunksTracker.add(chunkKey);
+            }
+        }
+    }
+}
+nullSpawnTimer++;
+
+if (nullSpawnTimer >= 20 * 60) { 
+    nullSpawnTimer = 0;
+
+for (Object obj : getConfigurationManager().func_181057_v()) {
+    net.minecraft.entity.player.EntityPlayerMP player = (net.minecraft.entity.player.EntityPlayerMP) obj;
+    if (FakePlayerEvents.isNullActive()) {
+            NullWorldEvents.spawnNullObject(player);
+        }
+    }
+}
+fakeJoinTimer++;
+
+if (fakeJoinTimer >= 200) {
+    fakeJoinTimer = 0;
+
+    String name = null;
+
+    for (int i = 0; i < FAKE_PLAYERS.length; i++) {
+        int idx = random.nextInt(FAKE_PLAYERS.length);
+
+        if (!joinedFakePlayers.contains(FAKE_PLAYERS[idx])
+                && random.nextInt(100) < JOIN_CHANCE[idx]) {
+
+            name = FAKE_PLAYERS[idx];
+            break;
+        }
+    }
+
+    if (name != null) {
+
+        joinedFakePlayers.add(name);
+
+        FakePlayerEvents.onJoin(name);
+
+        this.serverConfigManager.sendChatMsg(
+            new ChatComponentText(
+                EnumChatFormatting.YELLOW + name + " joined the game"
+            )
+        );
+    }
+}
+
+if (!FakePlayerEvents.isNullActive()
+        && joinedFakePlayers.contains("Null")
+        && FakePlayerEvents.wasNullKicked()) {
+
+    joinedFakePlayers.remove("Null");
+
+    this.serverConfigManager.sendChatMsg(
+        new ChatComponentText(
+            EnumChatFormatting.YELLOW + "Null left the game"
+        )
+    );
+}
+	
 	}
 
 	public boolean getAllowNether() {

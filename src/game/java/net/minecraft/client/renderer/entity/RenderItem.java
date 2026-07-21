@@ -1103,6 +1103,15 @@ public class RenderItem implements IResourceManagerReloadListener {
 		this.registerBlock(Blocks.red_mushroom_block, BlockHugeMushroom.EnumType.ALL_INSIDE.getMetadata(),
 				"red_mushroom_block");
 		this.registerBlock(Blocks.dragon_egg, "dragon_egg");
+
+		this.registerItem(Items.null_bread,"null_bread");
+		this.registerItem(Items.lily_theme,"lily_theme");
+		this.registerItem(Items.gore,"gore");
+		this.registerItem(Items.circuit_bread,"circuit_bread");
+		this.registerItem(Items.disruptor_egg, "disruptor_egg");
+		this.registerItem(Items.instability,"instability");
+
+
 	}
 
 	public void onResourceManagerReload(IResourceManager var1) {

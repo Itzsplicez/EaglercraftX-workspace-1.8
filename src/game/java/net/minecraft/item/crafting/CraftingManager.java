@@ -372,6 +372,14 @@ public class CraftingManager {
 		this.addRecipe(new ItemStack(Items.armor_stand, 1),
 				new Object[] { "///", " / ", "/_/", Character.valueOf('/'), Items.stick, Character.valueOf('_'),
 						new ItemStack(Blocks.stone_slab, 1, BlockStoneSlab.EnumType.STONE.getMetadata()) });
+				this.addRecipe(new ItemStack(Items.null_bread), new Object[] {
+    "X",
+    Character.valueOf('X'), net.minecraft.init.Items.bread
+});	
+this.addRecipe(new ItemStack(Items.circuit_bread), new Object[] {
+    "X",
+    Character.valueOf('X'), Items.null_bread
+});
 		Collections.sort(this.recipes, new Comparator<IRecipe>() {
 			public int compare(IRecipe parIRecipe, IRecipe parIRecipe2) {
 				return parIRecipe instanceof ShapelessRecipes && parIRecipe2 instanceof ShapedRecipes ? 1

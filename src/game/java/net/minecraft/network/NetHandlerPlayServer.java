@@ -93,7 +93,7 @@ import net.minecraft.util.ITickable;
 import net.minecraft.util.ReportedException;
 import net.minecraft.world.WorldServer;
 import net.lax1dude.eaglercraft.v1_8.sp.server.socket.IntegratedServerPlayerNetworkManager;
-
+import net.minecraft.server.FakePlayerEvents;
 import org.apache.commons.lang3.StringUtils;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
@@ -733,6 +733,9 @@ public class NetHandlerPlayServer implements INetHandlerPlayServer, ITickable {
 			this.playerEntity.markPlayerActive();
 			String s = c01packetchatmessage.getMessage();
 			s = StringUtils.normalizeSpace(s);
+
+FakePlayerEvents.onChat(this.playerEntity, s);
+
 
 			for (int i = 0; i < s.length(); ++i) {
 				if (!ChatAllowedCharacters.isAllowedCharacter(s.charAt(i))) {

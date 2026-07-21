@@ -45,6 +45,13 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
+import com.itzsplicez.modid.items.ItemNullBread;
+import com.itzsplicez.modid.items.ItemLilyTheme;
+import com.itzsplicez.modid.items.ItemInstability;
+import com.itzsplicez.modid.items.ItemGore;
+import com.itzsplicez.modid.items.ItemDisruptorEgg;
+import com.itzsplicez.modid.items.ItemCircuitBread;
+
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -1029,6 +1036,24 @@ public class Item {
 		registerItem(430, (String) "acacia_door", (new ItemDoor(Blocks.acacia_door)).setUnlocalizedName("doorAcacia"));
 		registerItem(431, (String) "dark_oak_door",
 				(new ItemDoor(Blocks.dark_oak_door)).setUnlocalizedName("doorDarkOak"));
+registerItem(432, "null_bread",
+        (new ItemNullBread()).setUnlocalizedName("null_bread"));
+
+registerItem(433, "lily_theme",
+        (new ItemLilyTheme()).setUnlocalizedName("lily_theme"));
+
+registerItem(434, "instability",
+        (new ItemInstability()).setUnlocalizedName("instability"));
+
+registerItem(435, "gore",
+        (new ItemGore()).setUnlocalizedName("gore"));
+
+registerItem(436, "circuit_bread",
+        (new ItemCircuitBread()).setUnlocalizedName("circuit_bread"));
+
+registerItem(437, "disruptor_egg",
+        (new ItemDisruptorEgg()).setUnlocalizedName("disruptor_egg"));
+
 		registerItem(2256, (String) "record_13", (new ItemRecord("13")).setUnlocalizedName("record"));
 		registerItem(2257, (String) "record_cat", (new ItemRecord("cat")).setUnlocalizedName("record"));
 		registerItem(2258, (String) "record_blocks", (new ItemRecord("blocks")).setUnlocalizedName("record"));

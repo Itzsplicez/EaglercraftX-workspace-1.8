@@ -44,6 +44,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.Packet;
+import net.minecraft.server.FakePlayerEvents;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.client.C15PacketClientSettings;
 import net.minecraft.network.play.server.S02PacketChat;
@@ -594,7 +595,12 @@ public class EntityPlayerMP extends EntityPlayer implements ICrafting {
 		this.openContainer.detectAndSendChanges();
 	}
 
-	public EntityPlayer.EnumStatus trySleep(BlockPos bedLocation) {
+	public EntityPlayer.EnumStatus trySleep(BlockPos bedLocation)
+	 {
+		if (FakePlayerEvents.isNullActive()) {
+        FakePlayerEvents.onSleep(this);
+        return EntityPlayer.EnumStatus.OTHER_PROBLEM;
+    }
 		EntityPlayer.EnumStatus entityplayer$enumstatus = super.trySleep(bedLocation);
 		if (entityplayer$enumstatus == EntityPlayer.EnumStatus.OK) {
 			S0APacketUseBed s0apacketusebed = new S0APacketUseBed(this, bedLocation);

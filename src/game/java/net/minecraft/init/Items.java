@@ -220,6 +220,15 @@ public class Items {
 	public static Item prismarine_shard;
 	public static Item prismarine_crystals;
 	public static Item banner;
+	
+	public static Item null_bread;
+	public static Item gore;
+	public static Item disruptor_egg;
+	public static Item lily_theme;
+	public static Item instability;
+	public static Item circuit_bread;
+
+
 
 	private static Item getRegisteredItem(String name) {
 		return (Item) Item.itemRegistry.getObject(new ResourceLocation(name));
@@ -416,6 +425,15 @@ public class Items {
 			prismarine_shard = getRegisteredItem("prismarine_shard");
 			prismarine_crystals = getRegisteredItem("prismarine_crystals");
 			banner = getRegisteredItem("banner");
+			null_bread = getRegisteredItem("null_bread");
+			disruptor_egg = getRegisteredItem("disruptor_egg");
+			lily_theme = getRegisteredItem("lily_theme");
+			instability = getRegisteredItem("instability");
+			gore = getRegisteredItem("gore");
+			circuit_bread = getRegisteredItem("circuit_bread");
+
+
+
 		}
 	}
 }

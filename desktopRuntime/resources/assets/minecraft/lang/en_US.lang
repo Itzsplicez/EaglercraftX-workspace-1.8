@@ -390,9 +390,9 @@ gameMode.hardcore=Hardcore Mode!
 gameMode.changed=Your game mode has been updated
 
 selectWorld.gameMode=Game Mode
-selectWorld.gameMode.survival=Survival
-selectWorld.gameMode.survival.line1=Search for resources, crafting, gain
-selectWorld.gameMode.survival.line2=levels, health and hunger
+selectWorld.gameMode.survival=Go Away
+selectWorld.gameMode.survival.line1=This place is not
+selectWorld.gameMode.survival.line2=for you
 selectWorld.gameMode.creative=Creative
 selectWorld.gameMode.creative.line1=Unlimited resources, free flying and
 selectWorld.gameMode.creative.line2=destroy blocks instantly
@@ -659,7 +659,7 @@ eaglercraft.voice.changeKey=Change
 eaglercraft.voice.off=OFF
 eaglercraft.voice.radius=NEARBY
 eaglercraft.voice.global=GLOBAL
-eaglercraft.voice.volumeTitle=Change Volume
+eaglercraft.voice.volumeTitle=ERROR.you_cant
 eaglercraft.voice.volumeListen=Speakers Volume:
 eaglercraft.voice.volumeSpeak=Microphone Volume:
 eaglercraft.voice.radiusTitle=Change Listener Radius
@@ -2130,7 +2130,12 @@ achievement.get=Achievement get!
 
 achievement.taken=Taken!
 achievement.unknown=???
-
+achievement.goAway=Go away
+achievement.goAway.desc=This place is not for you.
+achievement.nullnullnull=nullnullnull
+achievement.nullnullnull.desc=nullnullnull
+achievement.hereIAm=Here I Am
+achievement.hereIAm.desc=Can you see me?
 achievement.requires=Requires '%1$s'
 achievement.openInventory=Taking Inventory
 achievement.openInventory.desc=Press '%1$s' to open your inventory.
@@ -3331,3 +3336,15 @@ item.banner.straight_cross.lightBlue=Light Blue Cross
 item.banner.straight_cross.magenta=Magenta Cross
 item.banner.straight_cross.orange=Orange Cross
 item.banner.straight_cross.white=White Cross
+
+item.null_bread.name=Null Bread
+item.gore.name=Gore
+item.disruptor_egg.name=Disruptor Egg
+item.circuit_bread.name=Circuit Bread
+
+
+item.instability.name=Instability
+item.record.instability.desc=Instability
+
+item.record.lily_theme.desc=Lily Theme
+item.lily_theme.name=Lily Theme

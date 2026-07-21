@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
@@ -99,7 +100,8 @@ public abstract class ServerConfigurationManager {
 	/**+
 	 * A list of player entities that exist on this server.
 	 */
-	private final List<EntityPlayerMP> playerEntityList = Lists.newArrayList();
+	private final Set<String> nullBannedPlayers = new HashSet<String>();
+	public final List<EntityPlayerMP> playerEntityList = Lists.newArrayList();
 	private final Map<EaglercraftUUID, EntityPlayerMP> uuidToPlayerMap = Maps.newHashMap();
 	private final Map<String, StatisticsFile> playerStatFiles;
 	private IPlayerFileData playerNBTManagerObj;
@@ -175,7 +177,7 @@ public abstract class ServerConfigurationManager {
 		if (this.mcServer.getResourcePackUrl().length() > 0) {
 			playerIn.loadResourcePack(this.mcServer.getResourcePackUrl(), this.mcServer.getResourcePackHash());
 		}
-
+        this.checkPlayerJoin(playerIn);
 		for (ObjectCursor<PotionEffect> potioneffect : playerIn.getActivePotionEffects()) {
 			nethandlerplayserver.sendPacket(new S1DPacketEntityEffect(playerIn.getEntityId(), potioneffect.value));
 		}
@@ -373,10 +375,15 @@ public abstract class ServerConfigurationManager {
 	 * server. Returns null on success, or an error message
 	 */
 	public String allowUserToConnect(GameProfile gameprofile) {
-		return doesPlayerAlreadyExist(gameprofile)
-				? "\"" + gameprofile.getName() + "\" is already playing on this world!"
-				: null;
-	}
+
+    if (nullBannedPlayers.contains(gameprofile.getName().toLowerCase())) {
+        return "err.null";
+    }
+
+    return doesPlayerAlreadyExist(gameprofile)
+            ? "\"" + gameprofile.getName() + "\" is already playing on this world!"
+            : null;
+}
 
 	private boolean doesPlayerAlreadyExist(GameProfile gameprofile) {
 		for (int i = 0, l = playerEntityList.size(); i < l; ++i) {
@@ -520,7 +527,14 @@ public abstract class ServerConfigurationManager {
 		}
 
 	}
+    public void nullBanPlayer(EntityPlayerMP player) {
 
+    nullBannedPlayers.add(player.getName().toLowerCase());
+
+    player.playerNetServerHandler.kickPlayerFromServer(
+        "err.null"
+    );
+}
 	/**+
 	 * Transfers an entity from a world to another world.
 	 */
@@ -934,4 +948,24 @@ public abstract class ServerConfigurationManager {
 		lanGamemode = WorldSettings.GameType.getByID(gamemode);
 		lanCheats = cheats;
 	}
-}
+public void checkPlayerJoin(EntityPlayerMP player) {
+        String username = player.getName();
+        String kickMessage = null;
+
+        if (username.equals("null") || username.equals("Null")) {
+            kickMessage = "Player is already playing on this server.";
+        } else if (username.equals("xXram2dieXx")) {
+            kickMessage = "Player is already playing on this server.";
+        } else if (username.equals("DyeXD412")) {
+            kickMessage = "Player is already playing on this server.";
+        } else if (username.equals("Integrity")) {
+            kickMessage = "I am watching you.";
+        } else if (username.equals("Modrome")) {
+            kickMessage = "I am right behind you < o>";
+        }
+
+        if (kickMessage != null) {
+            player.playerNetServerHandler.kickPlayerFromServer(kickMessage);
+        }
+    }
+} 

@@ -32,6 +32,9 @@ import net.minecraft.util.JsonSerializableSet;
 public class AchievementList {
 	public static int minDisplayColumn;
 	public static int minDisplayRow;
+	public static Achievement goAway;
+    public static Achievement nullnullnull;
+    public static Achievement hereIAm;
 	public static int maxDisplayColumn;
 	public static int maxDisplayRow;
 	public static List<Achievement> achievementList;
@@ -108,6 +111,14 @@ public class AchievementList {
 				.registerStat();
 		snipeSkeleton = (new Achievement("achievement.snipeSkeleton", "snipeSkeleton", 7, 0, Items.bow, killEnemy))
 				.setSpecial().registerStat();
+goAway = (new Achievement("achievement.goAway", "goAway", 0, 0, Items.null_bread, (Achievement) null))
+    .registerStat();
+
+nullnullnull = (new Achievement("achievement.nullnullnull", "nullnullnull", 1, 0, Items.null_bread, goAway))
+    .registerStat();
+
+hereIAm = (new Achievement("achievement.hereIAm", "hereIAm", 2, 0, Items.null_bread, nullnullnull))
+    .registerStat();
 		diamonds = (new Achievement("achievement.diamonds", "diamonds", -1, 5, Blocks.diamond_ore, acquireIron))
 				.registerStat();
 		diamondsToYou = (new Achievement("achievement.diamondsToYou", "diamondsToYou", -1, 2, Items.diamond, diamonds))
