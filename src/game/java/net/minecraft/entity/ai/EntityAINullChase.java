@@ -48,7 +48,7 @@ public class EntityAINullChase extends EntityAIBase {
                 MinecraftServer server = MinecraftServer.getServer();
                 if (server != null && server.getConfigurationManager() != null) {
                     server.getConfigurationManager().sendChatMsg(new ChatComponentText("§cHERE I AM"));
-                    server.getConfigurationManager().sendChatMsg(new ChatComponentText("&c§kVOIDNULLSILUETTANOMALY"));
+                    server.getConfigurationManager().sendChatMsg(new ChatComponentText("§c§kVOIDNULLSILUETTANOMALY"));
                 }
                 this.messageCount++;
                 if (this.messageCount >= 3) {
@@ -59,7 +59,7 @@ public class EntityAINullChase extends EntityAIBase {
         }
 
         if (!this.soundPlayed) {
-            this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom:nulljumpscare", 10.0F, 1.0F);
+            this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom.nulljumpscare", 10.0F, 1.0F);
             this.soundPlayed = true;
         }
 

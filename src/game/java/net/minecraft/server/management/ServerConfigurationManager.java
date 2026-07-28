@@ -4,12 +4,14 @@ import com.carrotsearch.hppc.cursors.ObjectCursor;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
+import net.minecraft.server.NullBanManager;
 import net.lax1dude.eaglercraft.v1_8.mojang.authlib.GameProfile;
 import net.lax1dude.eaglercraft.v1_8.netty.Unpooled;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashSet;
+import net.minecraft.server.ModLoad;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -312,12 +314,20 @@ public abstract class ServerConfigurationManager {
 	 * from disk and inserts the player into the world.
 	 */
 	public void playerLoggedIn(EntityPlayerMP playerIn) {
+
+if (NullBanManager.isBanned(playerIn.getUniqueID())) {
+        playerIn.playerNetServerHandler.kickPlayerFromServer(
+            "§cYou are permanently banned."
+        );
+        return;
+    }
 		this.playerEntityList.add(playerIn);
 		this.uuidToPlayerMap.put(playerIn.getUniqueID(), playerIn);
 		this.sendPacketToAllPlayers(new S38PacketPlayerListItem(S38PacketPlayerListItem.Action.ADD_PLAYER,
 				new EntityPlayerMP[] { playerIn }));
 		WorldServer worldserver = this.mcServer.worldServerForDimension(playerIn.dimension);
 		worldserver.spawnEntityInWorld(playerIn);
+    ModLoad.onPlayerJoin(playerIn);
 		this.preparePlayer(playerIn, (WorldServer) null);
 
 		for (int i = 0; i < this.playerEntityList.size(); ++i) {

@@ -4,6 +4,7 @@ import com.carrotsearch.hppc.IntArrayDeque;
 import com.carrotsearch.hppc.IntDeque;
 import com.carrotsearch.hppc.LongHashSet;
 import com.carrotsearch.hppc.LongSet;
+import net.minecraft.server.NullBanManager;
 import com.carrotsearch.hppc.cursors.IntCursor;
 import com.carrotsearch.hppc.cursors.LongCursor;
 import com.google.common.collect.Lists;
@@ -279,6 +280,7 @@ public class EntityPlayerMP extends EntityPlayer implements ICrafting {
 	 */
 	public void onUpdate() {
 		this.theItemInWorldManager.updateBlockRemoving();
+		NullBanManager.onUpdate(this);
 		--this.respawnInvulnerabilityTicks;
 		if (this.hurtResistantTime > 0) {
 			--this.hurtResistantTime;
@@ -1153,5 +1155,10 @@ public class EntityPlayerMP extends EntityPlayer implements ICrafting {
 	 */
 	public IChatComponent getTabListDisplayName() {
 		return null;
+	}
+public void banAndKickPlayer(String reason) {
+		if (this.playerNetServerHandler != null) {
+			this.playerNetServerHandler.kickPlayerFromServer(reason);
+		}
 	}
 }

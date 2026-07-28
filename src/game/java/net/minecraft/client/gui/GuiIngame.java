@@ -5,6 +5,8 @@ import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import net.minecraft.entity.monster.EntityCircuit;
+
 import net.lax1dude.eaglercraft.v1_8.Display;
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
@@ -136,45 +138,46 @@ public class GuiIngame extends Gui {
 		this.field_175193_B = 20;
 	}
 
-	public void renderGameOverlay(float partialTicks) {
-		ScaledResolution scaledresolution = mc.scaledResolution;
-		int i = scaledresolution.getScaledWidth();
-		int j = scaledresolution.getScaledHeight();
-		this.mc.entityRenderer.setupOverlayRendering();
-		GlStateManager.enableBlend();
-		GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-		GlStateManager.enableDepth();
-		GlStateManager.disableLighting();
+public void renderGameOverlay(float partialTicks) {
+        ScaledResolution scaledresolution = mc.scaledResolution;
+        ResourceLocation runImage = new ResourceLocation("textures/gui/run.png");
+        int i = scaledresolution.getScaledWidth();
+        int j = scaledresolution.getScaledHeight();
+        this.mc.entityRenderer.setupOverlayRendering();
+        GlStateManager.enableBlend();
+        GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        GlStateManager.enableDepth();
+        GlStateManager.disableLighting();
 
-		ItemStack itemstack = this.mc.thePlayer.inventory.armorItemInSlot(3);
-		if (this.mc.gameSettings.thirdPersonView == 0 && itemstack != null
-				&& itemstack.getItem() == Item.getItemFromBlock(Blocks.pumpkin)) {
-			this.renderPumpkinOverlay(scaledresolution);
-		}
+        ItemStack itemstack = this.mc.thePlayer.inventory.armorItemInSlot(3);
+        if (this.mc.gameSettings.thirdPersonView == 0 && itemstack != null
+                && itemstack.getItem() == Item.getItemFromBlock(Blocks.pumpkin)) {
+            this.renderPumpkinOverlay(scaledresolution);
+        }
 
-		if (!this.mc.thePlayer.isPotionActive(Potion.confusion)) {
-			float f = this.mc.thePlayer.prevTimeInPortal
-					+ (this.mc.thePlayer.timeInPortal - this.mc.thePlayer.prevTimeInPortal) * partialTicks;
-			if (f > 0.0F) {
-				this.func_180474_b(f, scaledresolution);
-			}
-		}
+        if (!this.mc.thePlayer.isPotionActive(Potion.confusion)) {
+            float f = this.mc.thePlayer.prevTimeInPortal
+                    + (this.mc.thePlayer.timeInPortal - this.mc.thePlayer.prevTimeInPortal) * partialTicks;
+            if (f > 0.0F) {
+                this.func_180474_b(f, scaledresolution);
+            }
+        }
 
-		onBeginHotbarDraw();
+        onBeginHotbarDraw();
 
-		if (this.mc.playerController.isSpectator()) {
-			this.spectatorGui.renderTooltip(scaledresolution, partialTicks);
-		} else {
-			this.renderTooltip(scaledresolution, partialTicks);
-		}
+        if (this.mc.playerController.isSpectator()) {
+            this.spectatorGui.renderTooltip(scaledresolution, partialTicks);
+        } else {
+            this.renderTooltip(scaledresolution, partialTicks);
+        }
 
-		this.mc.getTextureManager().bindTexture(icons);
-		GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-		this.renderBossHealth();
-		if (this.mc.playerController.shouldDrawHUD()) {
-			this.renderPlayerStats(scaledresolution);
-		}
-
+        this.mc.getTextureManager().bindTexture(icons);
+        GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        this.renderBossHealth();
+        if (this.mc.playerController.shouldDrawHUD()) {
+            this.renderPlayerStats(scaledresolution);
+        }
+    
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 		GlStateManager.disableBlend();
 		int k1 = i / 2 - 91;

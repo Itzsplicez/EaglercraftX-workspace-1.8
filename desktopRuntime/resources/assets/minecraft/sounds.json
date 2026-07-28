@@ -2103,6 +2103,15 @@
       }
     ]
   },
+  "custom.ukn": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/unk",
+        "stream": true
+      }
+    ]
+  },
   "custom.song8": {
     "category": "master",
     "sounds": [
@@ -2144,6 +2153,87 @@
     "sounds": [
       {
         "name": "custom/song9",
+        "stream": true
+      }
+    ]
+  },
+  "custom.curved": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/curved",
+        "stream": true
+      }
+    ]
+  },
+  "custom.revuxor": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/revuxor",
+        "stream": true
+      }
+    ]
+  },
+  "custom.sunflower": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/sunflower",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song10": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song10",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song11": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song11",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song12": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song12",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song13": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song13",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song14": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song14",
+        "stream": true
+      }
+    ]
+  },
+  "custom.song15": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "custom/song15",
         "stream": true
       }
     ]

@@ -4,12 +4,12 @@ import java.util.Random;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.BlockPos;
+import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.block.BlockStandingSign;
-import net.minecraft.tileentity.TileEntitySign;
-import net.minecraft.util.ChatComponentText;
 
 public class NetherrackSignCross {
 
@@ -61,30 +61,29 @@ public class NetherrackSignCross {
 
     public static void generate(World world, BlockPos pos) {
         for (int y = 0; y < 6; y++) {
-            for (int x = -1; x <= 1; x++) {
-                for (int z = -1; z <= 1; z++) {
+            for (int x = -2; x <= 2; x++) {
+                for (int z = -2; z <= 2; z++) {
                     world.setBlockState(pos.add(x, y, z), Blocks.air.getDefaultState());
                 }
             }
         }
 
-        for (int y = 0; y < 5; y++) {
+        for (int y = 0; y < 4; y++) {
             world.setBlockState(pos.add(0, y, 0), Blocks.netherrack.getDefaultState());
         }
 
-        world.setBlockState(pos.add(-1, 3, 0), Blocks.netherrack.getDefaultState());
-        world.setBlockState(pos.add(1, 3, 0), Blocks.netherrack.getDefaultState());
+        world.setBlockState(pos.add(-1, 2, 0), Blocks.netherrack.getDefaultState());
+        world.setBlockState(pos.add(1, 2, 0), Blocks.netherrack.getDefaultState());
 
-        world.setBlockState(pos.add(0, 2, -1), Blocks.netherrack.getDefaultState());
+        world.setBlockState(pos.add(0, 4, 0), Blocks.standing_sign.getDefaultState().withProperty(BlockStandingSign.ROTATION, 0));
 
-        world.setBlockState(pos.add(0, 3, -1), Blocks.standing_sign.getDefaultState().withProperty(BlockStandingSign.ROTATION, 8));
-
-        TileEntitySign tile = (TileEntitySign) world.getTileEntity(pos.add(0, 3, -1));
+        TileEntitySign tile = (TileEntitySign) world.getTileEntity(pos.add(0, 4, 0));
         if (tile != null) {
             tile.signText[0] = new ChatComponentText("[O] [O] [O]");
             tile.signText[1] = new ChatComponentText("[-] [-] [-]");
             tile.signText[2] = new ChatComponentText("[-] [-] [-]");
             tile.signText[3] = new ChatComponentText("[-] [-] [-]");
+            tile.markDirty();
         }
     }
 }

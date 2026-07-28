@@ -90,7 +90,7 @@ eaglercraft.settingsBackup.importing.failed.2=Could not load EPK
 eaglercraft.resourcePack.importFailed.1=Import Failed!
 eaglercraft.resourcePack.importFailed.2=Could not import ZIP file
 
-eaglercraft.singleplayer.integratedStartup=Starting integrated server
+eaglercraft.singleplayer.integratedStartup=Joining multiplayer server
 
 eaglercraft.addServer.SSLWarn1=you are on an https: page!
 eaglercraft.addServer.SSLWarn2=html5 will only allow wss://
@@ -491,7 +491,7 @@ eaglercraft.singleplayer.import.enhancedGameRules=Add extra game features: %s
 
 eaglercraft.singleplayer.create.title=What do you wanna do?
 eaglercraft.singleplayer.create.create=Create New World
-eaglercraft.singleplayer.create.create.tooltip=Make a new world for eaglercraft
+eaglercraft.singleplayer.create.create.tooltip=Make a new world?
 eaglercraft.singleplayer.create.import=Load EPK File
 eaglercraft.singleplayer.create.import.tooltip=Load an Eaglercraft .epk world file
 eaglercraft.singleplayer.create.vanilla=Import Vanilla World
@@ -1818,6 +1818,7 @@ entity.CaveSpider.name=Cave Spider
 entity.Blaze.name=Blaze
 entity.LavaSlime.name=Magma Cube
 entity.MushroomCow.name=Mooshroom
+entity.curved.name=DyeXD412
 entity.Villager.name=Villager
 entity.VillagerGolem.name=Iron Golem
 entity.SnowMan.name=Snow Golem

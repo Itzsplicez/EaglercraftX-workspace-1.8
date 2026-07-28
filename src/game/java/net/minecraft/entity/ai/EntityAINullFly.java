@@ -27,7 +27,6 @@ public class EntityAINullFly extends EntityAIBase {
         this.timer = 0;
         this.playedSound = false;
         
-        // Disable gravity/no clip during execution so it can move through blocks freely
         this.entity.noClip = true;
         this.entity.isAirBorne = true;
 
@@ -57,7 +56,7 @@ public class EntityAINullFly extends EntityAIBase {
         if (this.state == 0) {
             if (!playedSound) {
                 if (this.targetPlayer != null) {
-                    this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom:nullflee", 1.0F, 1.0F);
+                    this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom.nullflee", 1.0F, 1.0F);
                 }
                 this.playedSound = true;
             }

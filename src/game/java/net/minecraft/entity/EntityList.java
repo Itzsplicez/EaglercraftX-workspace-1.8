@@ -84,6 +84,19 @@ import net.minecraft.stats.StatBase;
 import net.minecraft.stats.StatList;
 import net.minecraft.world.World;
 import net.minecraft.entity.monster.EntityNull;
+import net.minecraft.entity.monster.EntityFaraway;
+import net.minecraft.entity.monster.EntityCurved;
+import net.minecraft.entity.monster.EntityXxram2diexx;
+import net.minecraft.entity.monster.EntityCaveNull;
+import net.minecraft.entity.monster.EntityR2;
+import net.minecraft.entity.monster.EntityRevuxor;
+import net.minecraft.entity.monster.EntityCircuit;
+import net.minecraft.entity.monster.EntityHetzer;
+import net.minecraft.entity.monster.EntityNotexture;
+
+
+
+
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -403,6 +416,18 @@ public class EntityList {
 		addMapping(EntityEnderCrystal.class, EntityEnderCrystal::new, "EnderCrystal", 200);
 
 		addMapping(EntityNull.class, EntityNull::new, "Null", 201, 000000, 4210752);
+		addMapping(EntityFaraway.class, EntityFaraway::new, "Faraway", 203, 000000, 4510752);
+		addMapping(EntityCaveNull.class, EntityCaveNull::new, "CaveNull", 204, 000000, 4510952);
+		addMapping(EntityCurved.class, EntityCurved::new, "Curved", 202, 000000, 4214752);
+		addMapping(EntityR2.class, EntityR2::new, "R2", 205, 000000, 4514753);
+		addMapping(EntityCircuit.class, EntityCircuit::new, "Circuit", 206, 000000, 4514754);
+		addMapping(EntityHetzer.class, EntityHetzer::new, "Hetzer", 207, 000000, 4514753);
+		addMapping(EntityRevuxor.class, EntityRevuxor::new, "Revuxor", 208, 000000, 4514753);
+		addMapping(EntityXxram2diexx.class, EntityXxram2diexx::new, "Xxram2diexx", 209, 000000, 4514753);
+		addMapping(EntityNotexture.class, EntityNotexture::new, "Notexture", 210, 000000, 4514753);
+
+
+
 	}
 
 	public static class EntityEggInfo {

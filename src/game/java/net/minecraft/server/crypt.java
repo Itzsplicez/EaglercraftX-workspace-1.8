@@ -16,7 +16,7 @@ public class crypt {
     private static Random random = new Random();
 
     public static void trySpawn() {
-        if (random.nextInt(100) >= 99) {
+        if (random.nextInt(100) >= 7) {
             return;
         }
 

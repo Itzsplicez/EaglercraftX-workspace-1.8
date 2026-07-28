@@ -54,60 +54,24 @@ import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
+import net.minecraft.event.CircuitPlayerEvents;
 
-/**+
- * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
- * 
- * Minecraft 1.8.8 bytecode is (c) 2015 Mojang AB. "Do not distribute!"
- * Mod Coder Pack v9.18 deobfuscation configs are (c) Copyright by the MCP Team
- * 
- * EaglercraftX 1.8 patch files (c) 2022-2025 lax1dude, ayunami2000. All Rights Reserved.
- * 
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
- * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
- * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
- * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
- * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
- * POSSIBILITY OF SUCH DAMAGE.
- * 
- */
 public abstract class MinecraftServer implements Runnable, ICommandSender, IThreadListener {
 public static java.util.HashSet<String> processedChunksTracker;
-private static final String[] FAKE_PLAYERS = {
-    "Null",
-    "Circuit"
-};
-
-private static final int[] JOIN_CHANCE = {
-    99, // Null
-    1  // Circuit
-};
 
 private final Set<String> joinedFakePlayers = new HashSet<String>();
 private int fakeJoinTimer = 0;
+private R2Spawner r2Spawner = new R2Spawner();
 private int nullSpawnTimer = 0;
+private int nullJoinTimer = 0;
 	private static final Logger logger = LogManager.getLogger();
 	private static MinecraftServer mcServer;
-	/**+
-	 * List of names of players who are online.
-	 */
 	protected final List<ITickable> playersOnline = Lists.newArrayList();
 	protected final ICommandManager commandManager;
 	private final EaglercraftRandom random = new EaglercraftRandom();
-	/**+
-	 * The server's port.
-	 */
 	private int serverPort = -1;
 	public WorldServer[] worldServers;
 	private ServerConfigurationManager serverConfigManager;
-	/**+
-	 * Indicates whether the server is running or not. Set to false
-	 * to initiate a shutdown.
-	 */
 	protected boolean serverRunning = false;
 	private boolean serverStopped;
 	private int tickCounter;
@@ -122,15 +86,13 @@ private int nullSpawnTimer = 0;
 	private int buildLimit;
 	private int maxPlayerIdleMinutes = 0;
 	public final long[] tickTimeArray = new long[100];
+	public final FarawaySpawner farawaySpawner = new FarawaySpawner();
 	public long[][] timeOfLastDimensionTick;
 	private String serverOwner;
 	private String worldName;
 	private boolean isDemo;
 	private boolean enableBonusChest;
 	private boolean worldIsBeingDeleted;
-	/**+
-	 * The texture pack for the server
-	 */
 	private String resourcePackUrl = "";
 	private String resourcePackHash = "";
 	private boolean serverIsRunning;
@@ -144,7 +106,8 @@ private int nullSpawnTimer = 0;
 	protected long currentTime = getCurrentTimeMillis();
 	private boolean paused = false;
 	private boolean isSpawnChunksLoaded = false;
-
+    
+	
 	public MinecraftServer(String worldName) {
 		mcServer = this;
 		this.worldName = worldName;
@@ -161,10 +124,6 @@ private int nullSpawnTimer = 0;
 
 	}
 
-	/**+
-	 * Typically "menu.convertingLevel", "menu.loadingLevel" or
-	 * others.
-	 */
 	protected synchronized void setUserMessage(String message) {
 		this.userMessage = message;
 	}
@@ -294,10 +253,6 @@ private int nullSpawnTimer = 0;
 
 	public abstract boolean func_183002_r();
 
-	/**+
-	 * Used to display a percent remaining given text and the
-	 * percentage.
-	 */
 	protected void outputPercentRemaining(String parString1, int parInt1) {
 		this.currentTask = parString1;
 		this.percentDone = parInt1;
@@ -305,17 +260,11 @@ private int nullSpawnTimer = 0;
 		EaglerIntegratedServerWorker.sendProgress("singleplayer.busy.startingIntegratedServer", parInt1 * 0.01f);
 	}
 
-	/**+
-	 * Set current task to null and set its percentage to 0.
-	 */
 	protected void clearCurrentTask() {
 		this.currentTask = null;
 		this.percentDone = 0;
 	}
 
-	/**+
-	 * par1 indicates if a log message should be output.
-	 */
 	public void saveAllWorlds(boolean dontLog) {
 		if (!this.worldIsBeingDeleted) {
 			for (int i = 0; i < this.worldServers.length; ++i) {
@@ -333,10 +282,6 @@ private int nullSpawnTimer = 0;
 		}
 	}
 
-	/**+
-	 * Saves all necessary data as preparation for stopping the
-	 * server.
-	 */
 	public void stopServer() {
 		if (!this.worldIsBeingDeleted) {
 			logger.info("Stopping server");
@@ -365,10 +310,6 @@ private int nullSpawnTimer = 0;
 		}
 	}
 
-	/**+
-	 * WARNING : directly calls
-	 * getActiveAnvilConverter().deleteWorldDirectory(theWorldServer[0].getSaveHandler().getWorldDirectoryName());
-	 */
 	public void deleteWorldAndStopServer() {
 		this.worldIsBeingDeleted = true;
 		this.initiateShutdown();
@@ -378,13 +319,17 @@ private int nullSpawnTimer = 0;
 		return this.serverRunning;
 	}
 
-	/**+
-	 * Sets the serverRunning variable to false, in order to get the
-	 * server to shut down.
-	 */
 	public void initiateShutdown() {
-		this.serverRunning = false;
-	}
+if (FakePlayerEvents.isNullActive()) {
+            FakePlayerEvents.onLeave("Null");
+        }
+        if (CircuitPlayerEvents.isCircuitActive()) {
+            CircuitPlayerEvents.onLeave("Circuit");
+        }
+        joinedFakePlayers.clear();
+
+        this.serverRunning = false;
+    }
 
 	protected void setInstance() {
 		mcServer = this;
@@ -455,21 +400,12 @@ private int nullSpawnTimer = 0;
 
 	}
 
-	/**+
-	 * Called on exit from the main run() loop.
-	 */
 	protected void finalTick(CrashReport var1) {
 	}
 
-	/**+
-	 * Directly calls System.exit(0), instantly killing the program.
-	 */
 	protected void systemExitNow() {
 	}
 
-	/**+
-	 * Main function called by run() every loop.
-	 */
 	public void tick() {
 		NullSpawnLogic.tick();
 		long i = EagRuntime.nanoTime();
@@ -478,7 +414,9 @@ private int nullSpawnTimer = 0;
 			this.startProfiling = false;
 		}
         FakePlayerEvents.tick();
+        CircuitPlayerEvents.tick();
 		this.updateTimeLightAndEntities();
+		this.r2Spawner.update(this.worldServers[0]);
 
 		boolean loadSpawnChunks = this.worldServers[0].getWorldInfo().getGameRulesInstance()
 				.getBoolean("loadSpawnChunks");
@@ -544,9 +482,11 @@ private int nullSpawnTimer = 0;
 for (Object obj : this.getConfigurationManager().func_181057_v()) {
             EntityPlayerMP player = (EntityPlayerMP) obj;
             MusicHandler.onPlayerTick(player);
+			NullBanManager.onPlayerTick(player);
             EventList.onServerTick(player);
         }
         this.serverConfigManager.onTick();
+		this.farawaySpawner.onServerTick(this);
 
         for (int k = 0; k < this.playersOnline.size(); ++k) {
             ((ITickable) this.playersOnline.get(k)).update();
@@ -581,11 +521,10 @@ if (this.worldServerForDimension(0) != null) {
                 if (isNullOnline) {
                     for (Object obj : getConfigurationManager().func_181057_v()) {
                         net.minecraft.entity.player.EntityPlayerMP player = (net.minecraft.entity.player.EntityPlayerMP) obj;
-                        player.addChatMessage(new net.minecraft.util.ChatComponentText("STRUCTURE CHECK"));
                     }
                 }
                 
-                double spawnChance = isNullOnline ? 0.50 : 0.25;
+                double spawnChance = isNullOnline ? 0.30 : 0.15;
                 
                 if (this.worldServerForDimension(0).rand.nextDouble() < spawnChance) {
                     int structureChoice = this.worldServerForDimension(0).rand.nextInt(25);
@@ -635,33 +574,36 @@ for (Object obj : getConfigurationManager().func_181057_v()) {
         }
     }
 }
-fakeJoinTimer++;
+nullJoinTimer++;
 
-if (fakeJoinTimer >= 200) {
-    fakeJoinTimer = 0;
+if (nullJoinTimer >= 20 * 60 * 15) { 
+    nullJoinTimer = 0;
 
-    String name = null;
+    
+    if (!FakePlayerEvents.isNullActive()) {
 
-    for (int i = 0; i < FAKE_PLAYERS.length; i++) {
-        int idx = random.nextInt(FAKE_PLAYERS.length);
-
-        if (!joinedFakePlayers.contains(FAKE_PLAYERS[idx])
-                && random.nextInt(100) < JOIN_CHANCE[idx]) {
-
-            name = FAKE_PLAYERS[idx];
-            break;
-        }
-    }
-
-    if (name != null) {
-
-        joinedFakePlayers.add(name);
-
-        FakePlayerEvents.onJoin(name);
+        FakePlayerEvents.onJoin("Null");
 
         this.serverConfigManager.sendChatMsg(
             new ChatComponentText(
-                EnumChatFormatting.YELLOW + name + " joined the game"
+                EnumChatFormatting.YELLOW + "Null joined the game"
+            )
+        );
+    }
+}
+fakeJoinTimer++;
+
+if (fakeJoinTimer >= 1200) {
+    fakeJoinTimer = 0;
+
+    if (!joinedFakePlayers.contains("Circuit") && !CircuitPlayerEvents.isCircuitActive() && random.nextInt(100) < 2) {
+        joinedFakePlayers.add("Circuit");
+
+        CircuitPlayerEvents.onJoin("Circuit");
+
+        this.serverConfigManager.sendChatMsg(
+            new ChatComponentText(
+                EnumChatFormatting.YELLOW + "Circuit joined the game"
             )
         );
     }
@@ -679,7 +621,18 @@ if (!FakePlayerEvents.isNullActive()
         )
     );
 }
-	
+
+if (!CircuitPlayerEvents.isCircuitActive()
+        && joinedFakePlayers.contains("Circuit")) {
+
+    joinedFakePlayers.remove("Circuit");
+
+    this.serverConfigManager.sendChatMsg(
+        new ChatComponentText(
+            EnumChatFormatting.YELLOW + "Circuit left the game"
+        )
+    );
+}
 	}
 
 	public boolean getAllowNether() {
@@ -691,53 +644,30 @@ if (!FakePlayerEvents.isNullActive()
 		this.serverThread.start();
 	}
 
-	/**+
-	 * Logs the message with a level of WARN.
-	 */
 	public void logWarning(String s) {
 		logger.warn(s);
 	}
 
-	/**+
-	 * Gets the worldServer by the given dimension.
-	 */
 	public WorldServer worldServerForDimension(int dimension) {
 		return dimension == -1 ? this.worldServers[1] : (dimension == 1 ? this.worldServers[2] : this.worldServers[0]);
 	}
 
-	/**+
-	 * Returns the server's Minecraft version as string.
-	 */
 	public String getMinecraftVersion() {
 		return "1.8.8";
 	}
 
-	/**+
-	 * Returns the number of players currently on the server.
-	 */
 	public int getCurrentPlayerCount() {
 		return this.serverConfigManager.getCurrentPlayerCount();
 	}
 
-	/**+
-	 * Returns the maximum number of players allowed on the server.
-	 */
 	public int getMaxPlayers() {
 		return this.serverConfigManager.getMaxPlayers();
 	}
 
-	/**+
-	 * Returns an array of the usernames of all the connected
-	 * players.
-	 */
 	public String[] getAllUsernames() {
 		return this.serverConfigManager.getAllUsernames();
 	}
 
-	/**+
-	 * Returns an array of the GameProfiles of all the connected
-	 * players
-	 */
 	public GameProfile[] getGameProfiles() {
 		return this.serverConfigManager.getAllProfiles();
 	}
@@ -746,10 +676,6 @@ if (!FakePlayerEvents.isNullActive()
 		return "eagler";
 	}
 
-	/**+
-	 * Adds the server info, including from theWorldServer, to the
-	 * crash report.
-	 */
 	public CrashReport addServerInfoToCrashReport(CrashReport crashreport) {
 		crashreport.getCategory().addCrashSectionCallable("Profiler Position", new Callable<String>() {
 			public String call() throws Exception {
@@ -802,32 +728,18 @@ if (!FakePlayerEvents.isNullActive()
 		}
 	}
 
-	/**+
-	 * Gets mcServer.
-	 */
 	public static MinecraftServer getServer() {
 		return mcServer;
 	}
 
-	/**+
-	 * Gets the name of this command sender (usually username, but
-	 * possibly "Rcon")
-	 */
 	public String getName() {
 		return "Server";
 	}
 
-	/**+
-	 * Send a chat message to the CommandSender
-	 */
 	public void addChatMessage(IChatComponent ichatcomponent) {
 		logger.info(ichatcomponent.getUnformattedText());
 	}
 
-	/**+
-	 * Returns {@code true} if the CommandSender is allowed to
-	 * execute the command, {@code false} if not
-	 */
 	public boolean canCommandSenderUseCommand(int var1, String var2) {
 		return true;
 	}
@@ -836,18 +748,10 @@ if (!FakePlayerEvents.isNullActive()
 		return this.commandManager;
 	}
 
-	/**+
-	 * Returns the username of the server owner (for integrated
-	 * servers)
-	 */
 	public String getServerOwner() {
 		return this.serverOwner;
 	}
 
-	/**+
-	 * Sets the username of the owner of this server (in the case of
-	 * an integrated server)
-	 */
 	public void setServerOwner(String owner) {
 		this.serverOwner = owner;
 	}
@@ -898,16 +802,10 @@ if (!FakePlayerEvents.isNullActive()
 		return true;
 	}
 
-	/**+
-	 * Gets whether this is a demo or not.
-	 */
 	public boolean isDemo() {
 		return this.isDemo;
 	}
 
-	/**+
-	 * Sets whether this is a demo or not.
-	 */
 	public void setDemo(boolean demo) {
 		this.isDemo = demo;
 	}
@@ -929,9 +827,6 @@ if (!FakePlayerEvents.isNullActive()
 		this.resourcePackHash = parString2;
 	}
 
-	/**+
-	 * Returns whether snooping is enabled or not.
-	 */
 	public boolean isSnooperEnabled() {
 		return true;
 	}
@@ -1010,9 +905,6 @@ if (!FakePlayerEvents.isNullActive()
 		this.serverConfigManager = configManager;
 	}
 
-	/**+
-	 * Sets the game type for all worlds.
-	 */
 	public void setGameType(WorldSettings.GameType worldsettings$gametype) {
 		for (int i = 0; i < this.worldServers.length; ++i) {
 			getServer().worldServers[i].getWorldInfo().setGameType(worldsettings$gametype);
@@ -1038,44 +930,22 @@ if (!FakePlayerEvents.isNullActive()
 		this.startProfiling = true;
 	}
 
-	/**+
-	 * Get the position in the world. <b>{@code null} is not
-	 * allowed!</b> If you are not an entity in the world, return
-	 * the coordinates 0, 0, 0
-	 */
 	public BlockPos getPosition() {
 		return BlockPos.ORIGIN;
 	}
 
-	/**+
-	 * Get the position vector. <b>{@code null} is not allowed!</b>
-	 * If you are not an entity in the world, return 0.0D, 0.0D,
-	 * 0.0D
-	 */
 	public Vec3 getPositionVector() {
 		return new Vec3(0.0D, 0.0D, 0.0D);
 	}
 
-	/**+
-	 * Get the world, if available. <b>{@code null} is not
-	 * allowed!</b> If you are not an entity in the world, return
-	 * the overworld
-	 */
 	public World getEntityWorld() {
 		return this.worldServers[0];
 	}
 
-	/**+
-	 * Returns the entity associated with the command sender. MAY BE
-	 * NULL!
-	 */
 	public Entity getCommandSenderEntity() {
 		return null;
 	}
 
-	/**+
-	 * Return the spawn protection area's size.
-	 */
 	public int getSpawnProtectionSize() {
 		return 16;
 	}
@@ -1100,10 +970,6 @@ if (!FakePlayerEvents.isNullActive()
 		this.maxPlayerIdleMinutes = i;
 	}
 
-	/**+
-	 * Get the formatted ChatComponent that will be used for the
-	 * sender's username in chat
-	 */
 	public IChatComponent getDisplayName() {
 		return new ChatComponentText(this.getName());
 	}
@@ -1130,14 +996,7 @@ if (!FakePlayerEvents.isNullActive()
 		return null;
 	}
 
-	/**+
-	 * Returns true if the command sender should be sent feedback
-	 * about executed commands
-	 */
 	public boolean sendCommandFeedback() {
-		/**+
-		 * Gets mcServer.
-		 */
 		return getServer().worldServers[0].getGameRules().getBoolean("sendCommandFeedback");
 	}
 
@@ -1152,10 +1011,6 @@ if (!FakePlayerEvents.isNullActive()
 		return true;
 	}
 
-	/**+
-	 * The compression treshold. If the packet is larger than the
-	 * specified amount of bytes, it will be compressed
-	 */
 	public int getNetworkCompressionTreshold() {
 		return 256;
 	}

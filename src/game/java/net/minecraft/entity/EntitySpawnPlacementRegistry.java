@@ -36,6 +36,15 @@ import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.monster.EntityNull;
+import net.minecraft.entity.monster.EntityCurved;
+import net.minecraft.entity.monster.EntityFaraway;
+import net.minecraft.entity.monster.EntityCaveNull;
+import net.minecraft.entity.monster.EntityCircuit;
+import net.minecraft.entity.monster.EntityR2;
+import net.minecraft.entity.monster.EntityRevuxor;
+import net.minecraft.entity.monster.EntityXxram2diexx;
+import net.minecraft.entity.monster.EntityNotexture;
+import net.minecraft.entity.monster.EntityHetzer;
 import net.minecraft.entity.passive.EntityWolf;
 
 /**+
@@ -99,5 +108,16 @@ public class EntitySpawnPlacementRegistry {
 		ENTITY_PLACEMENTS.put(EntityWitch.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityZombie.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityNull.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityFaraway.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityCaveNull.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityCurved.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityR2.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityHetzer.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityRevuxor.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityCircuit.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityXxram2diexx.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityNotexture.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+
+
 	}
 }

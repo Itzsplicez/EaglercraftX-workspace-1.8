@@ -23,7 +23,7 @@ public class MusicHandler {
         if (!songCooldown.containsKey(id)) {
             songPart.put(id, 0);
             playSongPart(player);
-            songCooldown.put(id, 80);
+            songCooldown.put(id, 60);
             return;
         }
 
@@ -36,10 +36,10 @@ public class MusicHandler {
 
         int part = songPart.getOrDefault(id, 0);
 
-        if (part < 9) {
+        if (part < 15) {
             songPart.put(id, part + 1);
             playSongPart(player);
-            songCooldown.put(id, 80);
+            songCooldown.put(id, 60);
             return;
         }
 
@@ -56,7 +56,7 @@ public class MusicHandler {
             playSongPart(player);
 
             songTickCounters.put(id, 0);
-            songCooldown.put(id, 80);
+            songCooldown.put(id, 60);
 
             nextSongThreshold.put(
                 id,

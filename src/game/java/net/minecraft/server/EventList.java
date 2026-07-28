@@ -8,6 +8,7 @@ import java.util.List;
 import net.lax1dude.eaglercraft.v1_8.EaglercraftUUID;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.effect.EntityLightningBolt;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -30,23 +31,32 @@ public class EventList {
     private static final Map<EaglercraftUUID, Integer> playerTickCounters = new HashMap<>();
     private static final Map<EaglercraftUUID, Integer> nextEventThreshold = new HashMap<>();
     private static final Map<EaglercraftUUID, List<Achievement>> playerAchievements = new HashMap<>();
+    private static final Map<EaglercraftUUID, Integer> playerTotalPlaytime = new HashMap<>();
     private static final int INTERVAL = 1000;
 
     public static void onServerTick(EntityPlayerMP player) {
-        if (!FakePlayerEvents.isNullActive()) {
-            playerTickCounters.remove(player.getUniqueID());
-            nextEventThreshold.remove(player.getUniqueID());
-            return;
-        }
-
         EaglercraftUUID id = player.getUniqueID();
         int currentTicks = playerTickCounters.getOrDefault(id, 0) + 1;
-        int threshold = nextEventThreshold.computeIfAbsent(id, k -> 1200 + random.nextInt(1201));
+        int totalTime = playerTotalPlaytime.getOrDefault(id, 0) + 1;
+        playerTotalPlaytime.put(id, totalTime);
+        
+        int reduction = (int)((long)totalTime * 1800L / 60000L);
+        int dynamicMin = Math.max(600, 2400 - reduction);
+        int dynamicMax = Math.max(601, 2401 - reduction);
+
+        if (!FakePlayerEvents.isNullActive()) {
+            dynamicMin *= 2;
+            dynamicMax *= 2;
+        }
+
+        final int min = dynamicMin;
+        final int bound = dynamicMax - dynamicMin;
+        int threshold = nextEventThreshold.computeIfAbsent(id, k -> min + (bound > 0 ? random.nextInt(bound) : 0));
 
         if (currentTicks >= threshold) {
             triggerRandomEvent(player, -1);
             playerTickCounters.put(id, 0);
-            nextEventThreshold.put(id, 1200 + random.nextInt(1201));
+            nextEventThreshold.put(id, min + (bound > 0 ? random.nextInt(bound) : 0));
         } else {
             playerTickCounters.put(id, currentTicks);
         }
@@ -57,10 +67,11 @@ public class EventList {
         playerTickCounters.remove(id);
         nextEventThreshold.remove(id);
         playerAchievements.remove(id);
+        playerTotalPlaytime.remove(id);
     }
 
     public static void triggerRandomEvent(final EntityPlayerMP player, int forceEvent) {
-        int event = (forceEvent != -1) ? forceEvent : random.nextInt(15);
+        int event = (forceEvent != -1) ? forceEvent : random.nextInt(25);
         switch (event) {
             case 0: player.attackEntityFrom(DamageSource.generic, 1.0F); break;
             case 1: 
@@ -81,6 +92,118 @@ public class EventList {
             case 12: triggerHeartbeatEvent(player); break;
             case 13: triggerLightningEvent(player); break;
             case 14: triggerDoorEvent(player); break;
+            case 15: break;
+            case 16: player.inventory.addItemStackToInventory(new ItemStack(Items.record_13)); break;
+            case 17: triggerWalkingSoundEvent(player); break;
+            case 18: triggerBedrockFloatingEvent(player); break;
+            case 19: triggerTeleportAreaEvent(player); break;
+            case 20: triggerFlingUpEvent(player); break;
+            case 21: triggerReplaceBlocksAirEvent(player); break;
+            case 22: triggerDeleteChunkEvent(player); break;
+            case 23: player.worldObj.getWorldInfo().setRaining(true); break;
+        }
+    }
+
+    private static void triggerWalkingSoundEvent(EntityPlayerMP player) {
+        double offsetX = (random.nextDouble() - 0.5D) * 10.0D;
+        double offsetZ = (random.nextDouble() - 0.5D) * 10.0D;
+        player.worldObj.playSoundEffect(player.posX + offsetX, player.posY, player.posZ + offsetZ, "minecraft:step.stone", 1.0F, 0.5F);
+    }
+
+    private static void triggerBedrockFloatingEvent(EntityPlayerMP player) {
+        BlockPos pos = new BlockPos(player.posX, player.posY + 20.0D, player.posZ);
+        player.worldObj.setBlockState(pos, Blocks.bedrock.getDefaultState());
+    }
+
+    private static void triggerTeleportAreaEvent(final EntityPlayerMP player) {
+        final double originalX = player.posX;
+        final double originalY = player.posY;
+        final double originalZ = player.posZ;
+
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    boolean safeFound = false;
+                    double targetX = originalX;
+                    double targetY = originalY;
+                    double targetZ = originalZ;
+
+                    for (int attempt = 0; attempt < 3; attempt++) {
+                        double testX = originalX + (random.nextInt(16) - 8);
+                        double testZ = originalZ + (random.nextInt(16) - 8);
+                        BlockPos testPos = player.worldObj.getTopSolidOrLiquidBlock(new BlockPos(testX, 0, testZ));
+                        
+                        if (player.worldObj.getBlockState(testPos.down()).getBlock() != Blocks.lava && 
+                            player.worldObj.getBlockState(testPos.down()).getBlock() != Blocks.fire) {
+                            targetX = testPos.getX() + 0.5D;
+                            targetY = testPos.getY();
+                            targetZ = testPos.getZ() + 0.5D;
+                            safeFound = true;
+                            break;
+                        }
+                    }
+
+                    if (!safeFound) {
+                        targetX = originalX;
+                        targetY = originalY;
+                        targetZ = originalZ;
+                    }
+
+                    final double finalX = targetX;
+                    final double finalY = targetY;
+                    final double finalZ = targetZ;
+
+                    player.getServerForPlayer().addScheduledTask(() -> {
+                        player.playerNetServerHandler.setPlayerLocation(finalX, finalY, finalZ, player.rotationYaw, player.rotationPitch);
+                        player.setPositionAndUpdate(finalX, finalY, finalZ);
+                    });
+
+                    Thread.sleep(400);
+                }
+
+                player.getServerForPlayer().addScheduledTask(() -> {
+                    player.playerNetServerHandler.setPlayerLocation(originalX, originalY, originalZ, player.rotationYaw, player.rotationPitch);
+                    player.setPositionAndUpdate(originalX, originalY, originalZ);
+                });
+            } catch (Exception e) {}
+        }).start();
+    }
+
+    private static void triggerFlingUpEvent(EntityPlayerMP player) {
+        player.playerNetServerHandler.setPlayerLocation(player.posX, player.posY + 15.0D, player.posZ, player.rotationYaw, player.rotationPitch);
+        player.setPositionAndUpdate(player.posX, player.posY + 15.0D, player.posZ);
+    }
+
+    private static void triggerReplaceBlocksAirEvent(EntityPlayerMP player) {
+        BlockPos playerPos = new BlockPos(player);
+        int radius = 4;
+        for (BlockPos pos : BlockPos.getAllInBox(playerPos.add(-radius, -1, -radius), playerPos.add(radius, 2, radius))) {
+            IBlockState state = player.worldObj.getBlockState(pos);
+            if (random.nextFloat() < 0.3F && state.getBlock() != Blocks.air) {
+                player.worldObj.setBlockToAir(pos);
+            }
+        }
+    }
+
+    private static void triggerDeleteChunkEvent(EntityPlayerMP player) {
+        int playerChunkX = (int)player.posX >> 4;
+        int playerChunkZ = (int)player.posZ >> 4;
+
+        int targetChunkX = playerChunkX + (random.nextBoolean() ? 1 : -1) * (random.nextInt(2) + 1);
+        int targetChunkZ = playerChunkZ + (random.nextBoolean() ? 1 : -1) * (random.nextInt(2) + 1);
+
+        int startX = targetChunkX << 4;
+        int startZ = targetChunkZ << 4;
+
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                for (int y = 0; y < 256; y++) {
+                    BlockPos pos = new BlockPos(startX + x, y, startZ + z);
+                    if (player.worldObj.getBlockState(pos).getBlock() != Blocks.air) {
+                        player.worldObj.setBlockToAir(pos);
+                    }
+                }
+            }
         }
     }
 

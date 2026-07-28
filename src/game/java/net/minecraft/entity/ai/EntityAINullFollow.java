@@ -29,7 +29,7 @@ public class EntityAINullFollow extends EntityAIBase {
     public void startExecuting() {
         this.aliveTicks = 0;
         if (this.targetPlayer != null) {
-            this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom:nullsad", 1000.0F, 1.0F);
+            this.targetPlayer.worldObj.playSoundEffect(this.targetPlayer.posX, this.targetPlayer.posY, this.targetPlayer.posZ, "custom.nullsad", 1000.0F, 1.0F);
         }
     }
 
