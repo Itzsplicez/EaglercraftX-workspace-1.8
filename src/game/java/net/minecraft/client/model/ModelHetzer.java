@@ -10,10 +10,10 @@ public class ModelHetzer extends ModelBase {
     public ModelHetzer() {
 
         PositionTextureVertex[] vertices = new PositionTextureVertex[] {
-    new PositionTextureVertex(-1.0F, 0.0F, 0.0F, 0, 1), 
-    new PositionTextureVertex( 1.0F, 0.0F, 0.0F, 1, 1), 
-    new PositionTextureVertex( 1.0F, 2.0F, 0.0F, 1, 0),
-    new PositionTextureVertex(-1.0F, 2.0F, 0.0F, 0, 0)  
+    new PositionTextureVertex(-1.5F, 0.0F, 0.0F, 0, 1), 
+    new PositionTextureVertex( 1.5F, 0.0F, 0.0F, 1, 1), 
+    new PositionTextureVertex( 1.5F, 2.0F, 0.0F, 1, 0),
+    new PositionTextureVertex(-1.5F, 2.0F, 0.0F, 0, 0)  
 };
         this.quad = new TexturedQuad(vertices);
     }

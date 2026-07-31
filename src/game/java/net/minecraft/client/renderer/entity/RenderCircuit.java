@@ -1,5 +1,6 @@
 package net.minecraft.client.renderer.entity;
 
+import java.util.Random;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.model.ModelCircuit;
 import net.minecraft.entity.Entity;
@@ -11,6 +12,7 @@ public class RenderCircuit extends Render<Entity> {
         new ResourceLocation("textures/entity/br/circuit.png");
 
     private final ModelCircuit model;
+    private final Random rand = new Random();
 
     public RenderCircuit(RenderManager renderManager) {
         super(renderManager);
@@ -24,7 +26,16 @@ public class RenderCircuit extends Render<Entity> {
 
         GlStateManager.pushMatrix();
 
-        GlStateManager.translate(x, y - 1.15D, z);
+        double renderX = x;
+        double renderY = y - 1.15D;
+        double renderZ = z;
+        if (rand.nextFloat() < 0.5F) {
+            renderX += (rand.nextFloat() - 0.5F) * 0.4D;
+            renderY += (rand.nextFloat() - 0.5F) * 0.4D;
+            renderZ += (rand.nextFloat() - 0.5F) * 0.4D;
+        }
+
+        GlStateManager.translate(renderX, renderY, renderZ);
 
         bindEntityTexture(entity);
 

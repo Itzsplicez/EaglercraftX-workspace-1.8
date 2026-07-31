@@ -11,13 +11,30 @@ public class ModelNotexture extends ModelBiped {
         super(modelSize, 0.0F, 64, 64);
         
         this.bipedDeadmau5Head = new ModelRenderer(this, 0, 0);
-
         this.bipedDeadmau5Head.isHidden = true;
         
         this.rootBranches = new ModelRenderer[12];
         
+
+        int[][] texCoords = {
+            {0, 0},
+            {8, 0},
+            {16, 0},
+            {24, 0},
+            {0, 10},
+            {8, 10}, 
+            {16, 10},
+            {24, 10}, 
+            {0, 20},  
+            {8, 20},  
+            {16, 20}, 
+            {24, 20}  
+        };
+
         for (int i = 0; i < this.rootBranches.length; i++) {
-            this.rootBranches[i] = new ModelRenderer(this, 0, 0);
+            int u = texCoords[i][0];
+            int v = texCoords[i][1];
+            this.rootBranches[i] = new ModelRenderer(this, u, v);
             this.rootBranches[i].addBox(-1.0F, -6.0F, -1.0F, 2, 6, 2, modelSize);
         }
 

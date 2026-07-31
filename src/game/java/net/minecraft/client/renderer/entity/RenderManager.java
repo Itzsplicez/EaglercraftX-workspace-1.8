@@ -122,9 +122,15 @@ import net.minecraft.entity.monster.EntityCaveNull;
 import net.minecraft.client.model.ModelR2;
 import net.minecraft.client.renderer.entity.RenderR2;
 import net.minecraft.entity.monster.EntityR2;
+import net.minecraft.client.model.ModelS1;
+import net.minecraft.client.renderer.entity.RenderS1;
+import net.minecraft.entity.monster.EntityS1;
 import net.minecraft.client.model.ModelCircuit;
 import net.minecraft.client.renderer.entity.RenderCircuit;
 import net.minecraft.entity.monster.EntityCircuit;
+import net.minecraft.client.model.ModelIntegrity;
+import net.minecraft.client.renderer.entity.RenderIntegrity;
+import net.minecraft.entity.monster.EntityIntegrity;
 import net.minecraft.client.model.ModelHetzer;
 import net.minecraft.client.renderer.entity.RenderHetzer;
 import net.minecraft.entity.monster.EntityHetzer;
@@ -137,6 +143,9 @@ import net.minecraft.entity.monster.EntityXxram2diexx;
 import net.minecraft.client.model.ModelNotexture;
 import net.minecraft.client.renderer.entity.RenderNotexture;
 import net.minecraft.entity.monster.EntityNotexture;
+import net.minecraft.client.model.ModelHerobrine;
+import net.minecraft.client.renderer.entity.RenderHerobrine;
+import net.minecraft.entity.monster.EntityHerobrine;
  /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
  * 
@@ -250,9 +259,12 @@ public class RenderManager {
 		this.entityRenderMap.put(EntityCaveNull.class, new RenderCaveNull(this));
 		this.entityRenderMap.put(EntityCurved.class, new RenderCurved(this));
 		this.entityRenderMap.put(EntityR2.class, new RenderR2(this));
+		this.entityRenderMap.put(EntityS1.class, new RenderS1(this));
 		this.entityRenderMap.put(EntityHetzer.class, new RenderHetzer(this));
+		this.entityRenderMap.put(EntityHerobrine.class, new RenderHerobrine(this));
 		this.entityRenderMap.put(EntityRevuxor.class, new RenderRevuxor(this));
 		this.entityRenderMap.put(EntityCircuit.class, new RenderCircuit(this));
+		this.entityRenderMap.put(EntityIntegrity.class, new RenderIntegrity(this));
 		this.entityRenderMap.put(EntityXxram2diexx.class, new RenderXxram2diexx(this));
 		this.entityRenderMap.put(EntityNotexture.class, new RenderNotexture(this));
 

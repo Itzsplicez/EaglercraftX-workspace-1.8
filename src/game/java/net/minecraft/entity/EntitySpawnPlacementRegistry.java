@@ -40,7 +40,10 @@ import net.minecraft.entity.monster.EntityCurved;
 import net.minecraft.entity.monster.EntityFaraway;
 import net.minecraft.entity.monster.EntityCaveNull;
 import net.minecraft.entity.monster.EntityCircuit;
+import net.minecraft.entity.monster.EntityIntegrity;
 import net.minecraft.entity.monster.EntityR2;
+import net.minecraft.entity.monster.EntityS1;
+import net.minecraft.entity.monster.EntityHerobrine;
 import net.minecraft.entity.monster.EntityRevuxor;
 import net.minecraft.entity.monster.EntityXxram2diexx;
 import net.minecraft.entity.monster.EntityNotexture;
@@ -112,11 +115,15 @@ public class EntitySpawnPlacementRegistry {
 		ENTITY_PLACEMENTS.put(EntityCaveNull.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityCurved.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityR2.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityHerobrine.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityHetzer.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityRevuxor.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityCircuit.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityXxram2diexx.class, EntityLiving.SpawnPlacementType.ON_GROUND);
 		ENTITY_PLACEMENTS.put(EntityNotexture.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityS1.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+		ENTITY_PLACEMENTS.put(EntityIntegrity.class, EntityLiving.SpawnPlacementType.ON_GROUND);
+
 
 
 	}

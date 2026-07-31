@@ -89,9 +89,12 @@ import net.minecraft.entity.monster.EntityCurved;
 import net.minecraft.entity.monster.EntityXxram2diexx;
 import net.minecraft.entity.monster.EntityCaveNull;
 import net.minecraft.entity.monster.EntityR2;
+import net.minecraft.entity.monster.EntityS1;
+import net.minecraft.entity.monster.EntityHerobrine;
 import net.minecraft.entity.monster.EntityRevuxor;
 import net.minecraft.entity.monster.EntityCircuit;
 import net.minecraft.entity.monster.EntityHetzer;
+import net.minecraft.entity.monster.EntityIntegrity;
 import net.minecraft.entity.monster.EntityNotexture;
 
 
@@ -425,6 +428,10 @@ public class EntityList {
 		addMapping(EntityRevuxor.class, EntityRevuxor::new, "Revuxor", 208, 000000, 4514753);
 		addMapping(EntityXxram2diexx.class, EntityXxram2diexx::new, "Xxram2diexx", 209, 000000, 4514753);
 		addMapping(EntityNotexture.class, EntityNotexture::new, "Notexture", 210, 000000, 4514753);
+		addMapping(EntityHerobrine.class, EntityHerobrine::new, "Herobrine", 211, 000000, 4514753);
+		addMapping(EntityS1.class, EntityS1::new, "S1", 212, 000000, 4514753);
+		addMapping(EntityIntegrity.class, EntityIntegrity::new, "Integrity", 213, 000000, 4514753);
+
 
 
 

@@ -7,7 +7,7 @@ import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderNotexture extends RenderBiped {
-    private static final ResourceLocation texture = new ResourceLocation("textures/entity/notexture.png");
+    private static final ResourceLocation texture = new ResourceLocation("textures/entity/br/notexture.png");
 
     public RenderNotexture(RenderManager renderManagerIn) {
         super(renderManagerIn, new ModelNotexture(), 0.5F);

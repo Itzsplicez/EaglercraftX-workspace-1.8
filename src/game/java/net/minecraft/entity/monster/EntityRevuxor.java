@@ -59,7 +59,7 @@ public class EntityRevuxor extends EntityMob {
                 EntityPlayer closestPlayer = this.worldObj.getClosestPlayerToEntity(this, 16.0D);
                 if (closestPlayer != null && closestPlayer instanceof EntityPlayerMP) {
                     EntityPlayerMP playerMP = (EntityPlayerMP) closestPlayer;
-                    playerMP.banAndKickPlayer("Kicked by Revuxor");
+                    playerMP.playerNetServerHandler.kickPlayerFromServer("Kicked by Revuxor");
                 }
                 if (!this.isDead) {
                     this.setDead();
